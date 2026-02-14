@@ -1,0 +1,69 @@
+{
+  "users": [
+    {
+      "email": "Frances.Hartmann5@hotmail.com",
+      "password": "e8pc07d4nfTXN5N",
+      "isValid": "true"
+    },
+    {
+      "email": "Jamarcus_Rowe6@yahoo.com",
+      "password": "fKQP2F_RkIVDbXf",
+      "username": "Muriel Upton",
+      "isValid": true
+    },
+    {
+      "email": "Harold57@yahoo.com",
+      "password": "jxqTlCC2LtiV_3l",
+      "username": "Enoch Hirthe",
+      "isValid": true
+    },
+    {
+      "email": "Wanda43@gmail.com",
+      "password": "l3wtnvwSGK9n_gp",
+      "username": "Salma Hamill",
+      "isValid": true
+    },
+    {
+      "email": "Angelina.Franey@gmail.com",
+      "password": "GxwFmYwdvgXDyLq",
+      "username": "Daniel Schaefer",
+      "isValid": true
+    },
+    {
+      "email": "Reynold58@hotmail.com",
+      "password": "VGzyW0MARsSjwXD",
+      "username": "Jessica Koelpin",
+      "isValid": true
+    },
+    {
+      "email": "Daija21@hotmail.com",
+      "password": "TJni4kt2nE6NNZy",
+      "username": "Phyllis Grady",
+      "isValid": true
+    },
+    {
+      "email": "Sergio57@hotmail.com",
+      "password": "2HfNLZNyuqU2OkH",
+      "username": "Sonya Kassulke",
+      "isValid": true
+    },
+    {
+      "email": "Glen44@gmail.com",
+      "password": "tFiFADwbzDOXFKr",
+      "username": "Russell Hettinger",
+      "isValid": true
+    },
+    {
+      "email": "Zachary_Cruickshank@hotmail.com",
+      "password": "Epu7FbaPsgNX5Qa",
+      "username": "Peggy Bechtelar",
+      "isValid": true
+    },
+    {
+      "email": "Maia_Block@yahoo.com",
+      "password": "sFJYyvpk4GsF0K2",
+      "username": "Noel Klein",
+      "isValid": true
+    }
+  ]
+}

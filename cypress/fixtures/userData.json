@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "username": "Sonya Kassulke",
+      "company": "Thiel Inc",
+      "address": "East Bruswich ",
+      "state": "Toronto",
+      "city": "Toronto City"
+    },
+    {
+      "username": "Russell Hettinger",
+      "company": "Dibbert - Roberts",
+      "address": "East Bruswich ",
+      "state": "Toronto",
+      "city": "Toronto City"
+    },
+    {
+      "username": "Peggy Bechtelar",
+      "company": "Hoppe - Ondricka",
+      "address": "East Bruswich ",
+      "state": "Toronto",
+      "city": "Toronto City"
+    },
+    {
+      "username": [
+        "Kirk",
+        "Hettinger"
+      ],
+      "company": "Jast - Stanton",
+      "address1": "East Bruswich ",
+      "address2": "2nd block",
+      "state": "Toronto",
+      "city": "Toronto City"
+    }
+  ]
+}
