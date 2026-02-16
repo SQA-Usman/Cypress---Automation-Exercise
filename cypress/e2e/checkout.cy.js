@@ -4,6 +4,7 @@ import { addressPage } from "../pages/addressDetail"
 import { paymentPageDetails } from "../pages/payment"
 import { faker } from "@faker-js/faker"
 import { productPage } from "../pages/productPage"
+import { logoutUser } from "../pages/logout"
 
 
 describe('Checkout flow - single Product', () => {
@@ -249,6 +250,96 @@ describe('Checkout flow - single Product', () => {
 
         // Verfiy navigation to home page
         cy.url().should('eq', 'https://automationexercise.com/')
+
+    })
+    it('Checkout by selecting cateogory', () => {
+        // Seelct product from Category and add to cart it
+        homePage.selectCategory('Kids', 'Dress')
+        homePage.getProductName(0, 'productName')
+        homePage.getPrductPrice(0, 'productPrice')
+        homePage.clickAddtoCart(0)
+        homePage.navigateToCart()
+
+        // Cart Validations
+        cy.get('@productName').then(name => {
+            cartPage.cartProductName(0).should('contain.text', name)
+        })
+        cy.get('@productPrice').then(price => {
+            cartPage.cartProductPrice(0).should('contain.text', price)
+        })
+        cartPage.cartProductQuantity(0).invoke('text').should('eq', '1')
+
+        // Naviagte to addree detail page
+        cartPage.ProceedtoCheckOut()
+
+        // address detail page validations
+        cy.ValidateAddress()
+
+        // Proceed to enter card details page
+        addressPage.clickPlaceOrderButton()
+
+        // Enter card details
+        cy.addCarddetails()
+
+        // Place order
+        paymentPageDetails.clickPayandConfirmButton()
+
+        // validate success message
+        cy.contains('Order Placed!').should('be.visible')
+
+        // Navigate to home page
+        cy.get('[data-qa="continue-button"]').click()
+
+        // Verfiy navigation to home page
+        cy.url().should('eq', 'https://automationexercise.com/')
+
+    })
+
+    it.only('Checkout by selecting Brand', () => {
+        // Seelct product from Category and add to cart it
+        homePage.selectBrand('Biba')
+        homePage.getProductName(0, 'productName')
+        homePage.getPrductPrice(0, 'productPrice')
+        homePage.clickAddtoCart(0)
+        homePage.navigateToCart()
+
+        // Cart Validations
+        cy.get('@productName').then(name => {
+            cartPage.cartProductName(0).should('contain.text', name)
+        })
+        cy.get('@productPrice').then(price => {
+            cartPage.cartProductPrice(0).should('contain.text', price)
+        })
+        cartPage.cartProductQuantity(0).invoke('text').should('eq', '1')
+
+        // Naviagte to addree detail page
+        cartPage.ProceedtoCheckOut()
+
+        // address detail page validations
+        cy.ValidateAddress()
+
+        // Proceed to enter card details page
+        addressPage.clickPlaceOrderButton()
+
+        // Enter card details
+        cy.addCarddetails()
+
+        // Place order
+        paymentPageDetails.clickPayandConfirmButton()
+
+        // validate success message
+        cy.contains('Order Placed!').should('be.visible')
+
+        // Navigate to home page
+        cy.get('[data-qa="continue-button"]').click()
+
+        // Verfiy navigation to home page
+        cy.url().should('eq', 'https://automationexercise.com/')
+
+        // Logout the user
+        logoutUser.logoutheUser()
+        // validate user is log out
+        cy.url().should('eq', 'https://automationexercise.com/login')
 
     })
 

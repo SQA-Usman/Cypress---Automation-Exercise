@@ -1,4 +1,12 @@
 class HomePage {
+    selectCategory(categoryName, subcategoryName){
+        cy.get('#accordian').find('a').contains(categoryName).click()
+        cy.get(`#${categoryName}`).contains('a', subcategoryName).click()
+    }
+    selectBrand(brandName){
+        cy.get('.brands-name').find('a').contains(brandName).click()
+    }
+    
     getProductCard(index) {
         return cy.get('.productinfo.text-center').eq(index)
 
