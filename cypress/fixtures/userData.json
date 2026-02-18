@@ -31,6 +31,17 @@
       "address2": "2nd block",
       "state": "Toronto",
       "city": "Toronto City"
+    },
+    {
+      "username": [
+        "Dominique",
+        "Braun"
+      ],
+      "company": "Wilderman LLC",
+      "address1": "East Bruswich ",
+      "address2": "2nd block",
+      "state": "Toronto",
+      "city": "Toronto City"
     }
   ]
 }

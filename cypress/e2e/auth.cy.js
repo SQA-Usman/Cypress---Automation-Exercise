@@ -3,7 +3,7 @@ import { signupUser } from '../pages/signup';
 import { userLogin } from '../pages/login';
 
 describe('User signup and login', () => {
-    it.only('should allow new user Signup', () => {
+    it('should allow new user Signup', () => {
         const userDetails = {
             firstName: faker.person.firstName(),
             lastName: faker.person.lastName(),
@@ -81,6 +81,18 @@ describe('User signup and login', () => {
             cy.contains('Logout').should('be.visible')
             cy.contains(`Logged in as ${user.username}`).should('be.visible')
 
+        })
+    })
+
+    it.only('Should not login with invalid email', () => {
+        cy.visit('/')
+        cy.contains('Signup / Login').click()
+        cy.fixture('userCred').then(data => {
+            const invalidUser = data.users.find(user => user.isValid === false)
+            userLogin.enterEmail(invalidUser.email)
+            userLogin.enterPassword(invalidUser.password)
+            userLogin.clickLogin()
+            cy.contains('Your email or password is incorrect!').should('be.visible')
         })
     })
 })

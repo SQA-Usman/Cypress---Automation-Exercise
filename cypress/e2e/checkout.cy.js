@@ -295,7 +295,7 @@ describe('Checkout flow - single Product', () => {
 
     })
 
-    it.only('Checkout by selecting Brand', () => {
+    it('Checkout by selecting Brand', () => {
         // Seelct product from Category and add to cart it
         homePage.selectBrand('Biba')
         homePage.getProductName(0, 'productName')

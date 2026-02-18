@@ -64,6 +64,18 @@
       "password": "sFJYyvpk4GsF0K2",
       "username": "Noel Klein",
       "isValid": true
+    },
+    {
+      "email": "fake_user@mail.com",
+      "password": "FakeUser123",
+      "username": "Fake User",
+      "isValid": false
+    },
+    {
+      "email": "Amie85@gmail.com",
+      "password": "IegssHbkkFnXMIy",
+      "username": "Belinda Bauch",
+      "isValid": true
     }
   ]
 }
