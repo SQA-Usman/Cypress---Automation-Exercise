@@ -23,6 +23,11 @@ class CartPage {
     ProceedtoCheckOut() {
         cy.contains('Proceed To Checkout').click()
     }
+
+    deletefromCart(index){
+        cy.get('.cart_quantity_delete').eq(index).click()
+
+    }
 }
 
 export const cartPage = new CartPage()

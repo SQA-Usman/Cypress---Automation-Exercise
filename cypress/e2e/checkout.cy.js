@@ -343,4 +343,24 @@ describe('Checkout flow - single Product', () => {
 
     })
 
+    it.only('Validate delete product from cart', () => {
+        // Add product to carfd
+        homePage.getProductName(3, 'productName')
+        homePage.getPrductPrice(3, 'productPrice')
+        homePage.clickAddtoCart(3)
+        homePage.navigateToCart()
+
+        // validate the cart
+        cy.get('@productName').then(name => {
+            cartPage.cartProductName(0).should('contain', name)
+        })
+        cy.get('@productPrice').then(price => {
+            cartPage.cartProductPrice(0).should('contain', price)
+        })
+        // delete product from cart
+        cartPage.deletefromCart(0)
+        // Validate product is deleted
+        cy.contains('Cart is empty!').should('be.visible')
+    })
+
 })
